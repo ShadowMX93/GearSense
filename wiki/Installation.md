@@ -12,7 +12,7 @@ server so tasks, listeners, and the installed JAR are cleanly reloaded.
 ## Java requirements
 
 GearSense itself is compiled for Java 17. The Minecraft server may require a
-newer runtime: for example, Paper 26.2 requires Java 25 or later.
+newer runtime: for example, Paper 26.2–26.4 requires Java 25 or later.
 
 ## Building from source
 

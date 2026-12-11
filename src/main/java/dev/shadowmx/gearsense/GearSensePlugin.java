@@ -43,7 +43,7 @@ public final class GearSensePlugin extends JavaPlugin {
 
         getLogger().info("GearSense " + getDescription().getVersion() + " enabled on "
                 + getServer().getName() + " " + getServer().getBukkitVersion()
-                + " (supported range: 1.18.x - 26.2).");
+                + " (target range: 1.18.x - 26.4).");
     }
 
     @Override

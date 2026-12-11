@@ -6,22 +6,22 @@ Minecraft servers. It is an independent, clean-room implementation.
 ## Compatibility
 
 - Paper, Purpur, and Spigot
-- Minecraft **1.18.x through 26.2**
+- Minecraft **1.18.x through 26.4**
 - Java 17 bytecode (the server may require a newer Java runtime)
 - One JAR for every supported version
 
 GearSense compiles against the Spigot 1.18.2 API, emits Java 17 bytecode, uses
 `api-version: 1.18`, and avoids versioned NMS/CraftBukkit classes. Newer servers,
-including Paper 26.2, can therefore load the same binary.
+including Paper 26.3 and 26.4, are targeted by the same binary.
 
 | Server | Required Java runtime |
 | --- | --- |
 | Minecraft 1.18.x–1.20.4 | Java 17+ |
 | Later Minecraft versions | Use the Java version required by that Paper build |
-| Paper 26.2 | Java 25+ |
+| Paper 26.2–26.4 | Java 25+ |
 
-The release JAR was startup-tested at both ends of the supported range:
-Paper 1.18.2 build 388 and Paper 26.2 build 117.
+Previous releases were startup-tested on:
+Paper 1.18.2 build 388 and Paper 26.2 build 117. Minecraft 26.3 and 26.4 runtime testing is pending.
 
 ## Features
 
@@ -80,7 +80,7 @@ Gradle (macOS/Linux):
 ./gradlew clean build
 ```
 
-The Gradle JAR is written to `build/libs/GearSense-1.0.8.jar`.
+The Gradle JAR is written to `build/libs/GearSense-1.0.9.jar`.
 
 Maven is also supported:
 
@@ -88,11 +88,11 @@ Maven is also supported:
 mvn clean verify
 ```
 
-The Maven JAR is written to `target/GearSense-1.0.8.jar`.
+The Maven JAR is written to `target/GearSense-1.0.9.jar`.
 
 ## Installation
 
-1. Put `GearSense-1.0.8.jar` in the server's `plugins` directory.
+1. Put `GearSense-1.0.9.jar` in the server's `plugins` directory.
 2. Restart the server.
 3. Run `/gearsense on` and optionally `/gearsense refill`.
 

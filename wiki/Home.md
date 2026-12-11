@@ -8,7 +8,7 @@ worn piece breaks.
 ## Compatibility
 
 - Paper, Purpur, and Spigot
-- Minecraft 1.18.x through Paper 26.2
+- Minecraft 1.18.x through Paper 26.4 (26.3 and 26.4 runtime testing pending)
 - Java 17 bytecode; use the Java runtime required by your server version
 - One GearSense JAR across the supported server range
 

@@ -1,0 +1,38 @@
+name: Compatibility checks
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  legacy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v5
+      - run: bash gradlew clean build --no-daemon
+      - uses: actions/upload-artifact@v4
+        with:
+          name: GearSense
+          path: build/libs/GearSense-*.jar
+          if-no-files-found: error
+  paper:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        paper: ['26.3.build.26-alpha', '26.4.build.64-alpha']
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '25'
+      - uses: gradle/actions/setup-gradle@v5
+      - run: bash gradlew clean compileJava --no-daemon -PpaperApiVersion=${{ matrix.paper }}

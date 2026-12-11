@@ -6,7 +6,7 @@
 
     <groupId>dev.shadowmx</groupId>
     <artifactId>gearsense</artifactId>
-    <version>1.0.8</version>
+    <version>1.0.9</version>
     <name>GearSense</name>
     <description>Context-aware tool selection and hotbar refills for Minecraft.</description>
 
@@ -79,7 +79,7 @@
                         <manifestEntries>
                             <Implementation-Title>GearSense</Implementation-Title>
                             <Implementation-Version>${project.version}</Implementation-Version>
-                            <Built-For>Minecraft 1.18.x through Paper 26.2</Built-For>
+                            <Built-For>Minecraft 1.18.x through Paper 26.4</Built-For>
                         </manifestEntries>
                     </archive>
                 </configuration>

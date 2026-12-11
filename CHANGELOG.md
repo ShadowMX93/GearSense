@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.9
+
+- Target Paper 26.3 and 26.4 while retaining the legacy Java 17 build.
+- Resolve enchantments by Minecraft namespaced keys instead of legacy constants.
+- Recognize copper tools and spears by material name.
+- Add modern Paper API compile checks; runtime testing remains pending.
+
 ## 1.0.0
 
 - Initial public release.

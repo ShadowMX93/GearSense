@@ -1,6 +1,7 @@
 package dev.shadowmx.gearsense;
 
 import org.bukkit.Material;
+import org.bukkit.NamespacedKey;
 import org.bukkit.Tag;
 import org.bukkit.block.Block;
 import org.bukkit.enchantments.Enchantment;
@@ -89,10 +90,10 @@ public final class ToolSelector {
 
     ToolScore score(int slot, ItemStack item, Block block, Preference preference) {
         boolean preferred = isEffectiveTool(item, block);
-        int efficiency = item.getEnchantmentLevel(Enchantment.DIG_SPEED);
-        int fortune = item.getEnchantmentLevel(Enchantment.LOOT_BONUS_BLOCKS);
-        int silk = item.getEnchantmentLevel(Enchantment.SILK_TOUCH);
-        int unbreaking = item.getEnchantmentLevel(Enchantment.DURABILITY);
+        int efficiency = enchantmentLevel(item, "efficiency");
+        int fortune = enchantmentLevel(item, "fortune");
+        int silk = enchantmentLevel(item, "silk_touch");
+        int unbreaking = enchantmentLevel(item, "unbreaking");
         int remaining = durabilityRemaining(item);
 
         int preferenceScore = switch (preference) {
@@ -108,6 +109,11 @@ public final class ToolSelector {
         return new ToolScore(slot, preferred, preferenceScore, speedScore, enchantmentScore, remaining);
     }
 
+    private static int enchantmentLevel(ItemStack item, String key) {
+        Enchantment enchantment = Enchantment.getByKey(NamespacedKey.minecraft(key));
+        return enchantment == null ? 0 : item.getEnchantmentLevel(enchantment);
+    }
+
     static boolean isTool(Material material) {
         String name = material.name();
         return name.endsWith("_PICKAXE") || name.endsWith("_AXE") || name.endsWith("_SHOVEL")
@@ -116,7 +122,7 @@ public final class ToolSelector {
 
     static boolean isCombatItem(Material material) {
         String name = material.name();
-        return name.endsWith("_SWORD") || name.equals("BOW") || name.equals("CROSSBOW")
+        return name.endsWith("_SWORD") || name.endsWith("_SPEAR") || name.equals("BOW") || name.equals("CROSSBOW")
                 || name.equals("TRIDENT") || name.equals("MACE");
     }
 
@@ -153,6 +159,7 @@ public final class ToolSelector {
         if (name.startsWith("GOLDEN_")) return 4;
         if (name.startsWith("IRON_")) return 3;
         if (name.startsWith("STONE_")) return 2;
+        if (name.startsWith("COPPER_")) return 2;
         if (name.startsWith("WOODEN_")) return 1;
         return material == Material.SHEARS ? 5 : 0;
     }
