@@ -35,4 +35,6 @@ jobs:
           distribution: temurin
           java-version: '25'
       - uses: gradle/actions/setup-gradle@v5
-      - run: bash gradlew clean compileJava --no-daemon -PpaperApiVersion=${{ matrix.paper }}
+        with:
+          gradle-version: '9.4.1'
+      - run: gradle clean compileJava --no-daemon -PpaperApiVersion=${{ matrix.paper }}
