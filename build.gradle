@@ -32,7 +32,7 @@ java {
 
 tasks.withType(JavaCompile).configureEach {
     options.encoding = 'UTF-8'
-    options.release = 17
+    options.release = project.hasProperty('paperApiVersion') ? 25 : 17
 }
 
 processResources {
