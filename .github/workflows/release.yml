@@ -14,7 +14,27 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  paper:
+    permissions:
+      contents: read
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        paper: ['26.3.build.26-alpha', '26.4.build.64-alpha']
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '25'
+      - uses: gradle/actions/setup-gradle@v5
+        with:
+          gradle-version: '9.4.1'
+      - run: gradle clean compileJava --no-daemon -PpaperApiVersion=${{ matrix.paper }}
+
   release:
+    needs: paper
     runs-on: ubuntu-latest
 
     steps:
@@ -95,6 +115,13 @@ jobs:
 
       - name: Verify build
         run: gradle --no-daemon clean build
+
+      - name: Upload release JAR
+        uses: actions/upload-artifact@v4
+        with:
+          name: GearSense
+          path: build/libs/GearSense-*.jar
+          if-no-files-found: error
 
       - name: Commit version bump
         if: steps.version.outputs.version != steps.version.outputs.current
